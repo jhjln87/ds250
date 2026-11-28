@@ -30,55 +30,27 @@ import polars as pl
 import numpy as np
 from lets_plot import *
 import polars.selectors as cs
-# add the additional libraries you need to import for ML here
-
 LetsPlot.setup_html(isolated_frame=True)
-
 data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
-```
-
-<!-- The first 10 rows are not part of the datset we need.
-
-The columns headers are split across two rows. We need to clean and simplify the column headers-->
-
-```{python}
-# Read in and tidy up the first row
 a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
-# Note the non-ascii character in the column "Do you consider yourself to be a fan of the Expanded Universe". (column AF if you open it in Excel). 
-
-# BTW: Detecting what it is and where can be difficult
-
-# Lossy means that invalid utf8 values are replaced with � characters. When using other encodings than utf8 or utf8-lossy, the input is first decoded in memory with python. Defaults to utf8...ignore_errors = True does not replace the non-utf8 character with a blank space like you would hope
-
 a[2] = "seen_any" #simply overwrite the value at index 2
-
-# Rather than changing each column header manually,
-# here we use regex to apply changes more efficiently
 a = (
   a.str.replace(r".+seen.+", "seen_")
    .str.replace(r".+rank.+", "rank_")
    .str.replace(r"(.+favorably.+)", "fav_")
    .fill_null(strategy = "forward")
-
-   .str.replace("\uFFFD+", "") #this gets rid of the question marks in a diamond characters 
+   .str.replace("\uFFFD+", "")
    .str.strip_chars()
    .str.to_lowercase()
    .str.replace_all(" ", "_")
    .str.replace(r"location(.+)", "location")
-
 )
 a[3] = "star_wars_fan"
 a[30] = "who_shot_first"
 a[31] = "know_expanded_universe"
 a[32] = "expanded_universe_fan"
 a[33] = "star_trek_fan"
-```
-
-<!-- Combine series q and a into one series to be used as column names-->
-
-```{python}
 b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
-
 b = (
   b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
    .str.replace("Response", "")
@@ -86,15 +58,7 @@ b = (
    .fill_null("")
    .str.strip_chars()
 )
-
-```
-
-```{python}
-#Now combine the two series, each of which contains part of the desired column header
 new_names = (a + b).to_list()
-
-# Read in the data, skipping over the column header rows
-# and use 'new_names' as the column headers
 df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
 ```
 
@@ -110,6 +74,7 @@ df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_nam
 ## Executive Summary
 
 _This report covers the cleaning, wrangling, correlating and analyzing of a Star Wars dataset. It begins with organizing and extracting first names, then preparing for machine learning by converting all non-numeric values into meaningful numeric values, then training and evaluating different machine learning models, and then comparing this report with another report on the same dataset._
+As requested in the task requirements, it must be indicated whether this document fulfills the stretch assignment. This indicates that it does fulfill the stretch assignment.
 
 
 
@@ -146,13 +111,9 @@ bdf.head().show()
 
 _This chunk of code is a compilation of numerical replacements for non-numeric yet easily translatable items such as a range of favorability or level of education. These replacements will be beneficial to the machine as their value directly correlates with the string option. The remaining string options will be cared for in the next code block._
 ```{python}
-#i am so sorry for the wall below this
 yesnomap = {None:0,"No":0,"Yes":1}
 favorabilitymap = {None:0,"Unfamiliar (N/A)":0,"Very unfavorably":1,"Somewhat unfavorably":2,"Neither favorably nor unfavorably (neutral)":3,"Somewhat favorably":4,"Very favorably":5}
-#hanshotfirst = {None:0,"I don't understand this question":0,"Greedo":1,"Han":2}
-# gendermap = {"Male":0,"Female":1}
 edumap = {None:0,"Less than high school degree":1,"High school degree":2,"Some college or Associate degree":3,"Bachelor degree":4,"Graduate degree":5}
-#locmap = {None:0,"East South Central":1,"New England":2,"Mountain":3,"West North Central":4,"West South Central":5,"Middle Atlantic":6,"South Atlantic":7,"Pacific":8,"East North Central":9}
 cdf = (
   df.filter(pl.any_horizontal(cs.starts_with("seen_Episode_").is_not_null()))
   .drop_nulls(subset=["age"]+[f"rank_Episode_{r}" for r in ["I","II","III","IV","V","VI"]])
@@ -161,14 +122,10 @@ cdf = (
     cs.starts_with("seen_Episode").is_not_null().cast(pl.Int8),
     cs.starts_with("rank_Episode").cast(pl.Int8),
     pl.col("fav_Han_Solo","fav_Luke_Skywalker","fav_Princess_Leia_Organa","fav_Anakin_Skywalker","fav_Obi_Wan_Kenobi","fav_Emperor_Palpatine","fav_Darth_Vader","fav_Lando_Calrissian","fav_Boba_Fett","fav_C-3P0","fav_R2_D2","fav_Jar_Jar_Binks","fav_Padme_Amidala","fav_Yoda").replace(favorabilitymap).cast(pl.Int8),
-    #pl.col("who_shot_first").replace(hanshotfirst).cast(pl.Int8),
-    #pl.col("gender").replace(gendermap).cast(pl.Int8),
     pl.col("age").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().cast(pl.Float16),
     pl.col("household_income").fill_null(0).str.replace_all(",","").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().round().cast(pl.Int32),
     pl.col("education").replace(edumap).cast(pl.Int8),
-    #pl.col("location").replace(locmap).cast(pl.Int8)
   )
-  
   .drop("seen_any")
 )
 df.show()
@@ -178,7 +135,6 @@ cdf.show()
 _The remaining string values do not have any spectrum numerically, so must be cared for using OneHotEncoding. It creates new columns for each string value of the original dataframe, assigning 1 if it was the value listed in the column, 0 if otherwise. This will be more beneficial to the machine learning model as it indicates no correlation or equal correlation between all previous string values._
 ```{python}
 from sklearn.preprocessing import OneHotEncoder
-
 performOn = ["who_shot_first","gender","location"]
 ohe = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
 new = pl.from_numpy(
@@ -188,7 +144,7 @@ new = pl.from_numpy(
 ddf = (
   cdf.hstack(new)
   .with_columns(
-    pl.when(pl.col("household_income")>5e4)
+    pl.when(pl.col("household_income")>=5e4)
     .then(1)
     .otherwise(0)
     .alias("makes_over_50k")
@@ -206,46 +162,29 @@ from sklearn.ensemble import RandomForestClassifier
 import xgboost as xgb
 from sklearn.naive_bayes import GaussianNB
 from sklearn.ensemble import GradientBoostingClassifier
-
 X_train, X_test, y_train, y_test = train_test_split(
   ddf.select(pl.exclude("makes_over_50k")),
   ddf["makes_over_50k"],
   test_size=0.2,
   random_state=0
 )
-
 forestModel = RandomForestClassifier(n_estimators=100,max_depth=5,random_state=0)
 forestModel.fit(X_train, y_train)
 forestPredict = forestModel.predict(X_test)
-
 xgbModel = xgb.XGBClassifier(n_estimators=100,learning_rate=0.05,max_depth=5,random_state=0)
 xgbModel.fit(X_train, y_train)
 xgbPredict = xgbModel.predict(X_test)
-
 NBModel = GaussianNB()
 NBModel.fit(X_train, y_train)
 NBPredict = NBModel.predict(X_test)
-
 gradientBoostModel = GradientBoostingClassifier(n_estimators=100,learning_rate=0.05,max_depth=5,random_state=0)
 gradientBoostModel.fit(X_train, y_train)
 gradientBoostPredict = gradientBoostModel.predict(X_test)
 ```
 
-## Results
-
-_A small amount of tinkering was done on the machile learning models, however non-extensive. It was found that most models averaged around 55% accurate. The top performing model is seen to be the Random Forest model. It achieved a 60% accuracy at a lower test size and higher tree depth. Such a low accuracy score can indicate two possibilities. One possibility is that someone's opinion on Star Wars may not be a good indicator for household income. Another possibility is that there was insufficient data collected, such as too little size datasets or irrelevant questions being asked. However, since many questions were asked in the survey, the first possibility is more likely._
-
-```{python}
-from sklearn.metrics import accuracy_score
-modelResults = pl.DataFrame({
-  "Models": ["Random Forest","XGBoost","Naive Bayes","Gradient Boosting"],
-  "Accuracy":[accuracy_score(y_test,forestPredict),accuracy_score(y_test,xgbPredict),accuracy_score(y_test,NBPredict),accuracy_score(y_test,gradientBoostPredict)]
-}).sort(by=["Accuracy"],descending=True).show()
-```
-
 _An ABC News subsection, 538, performed an analysis on the same dataset as this task has. Two of the tables listed on that archive have been recreated here to prove proper data cleansing. The first dataset is the famous question: "Who shot first?" As seen in the chart, those of who understood the question answered majority that Han shot first (see the Mos Eisley cantina scene in Star Wars: A New Hope). However, a third of surveyors did not understand the question. The following table is surveyed from only those who have watched all six of the major Star Wars films. Each was invited to rank each film, and the favorite was the film they rated 1. When looking at the chart, the original trilogy ranked much higher than the prequels, Empire Strikes Back being the most popular. When comparing these charts to the [original website](https://byuistats.github.io/M335/star_wars_article_538.html) all data matches except the percentage for Return of the Jedi. This is likely due to a rounding error. However, it is only off by one point, and on top of the matching data for the remaining charts, this concludes that the data was cleaned and wrangled well._
 ```{python}
-edf = (
+fdf = (
   cdf.pivot(
     on="who_shot_first",
     index="respondentid",
@@ -267,15 +206,15 @@ edf = (
 )
 episodemap = {"Episode_I":"The Phantom Menace","Episode_II":"Attack of the Clones","Episode_III":"Revenge of the Sith","Episode_IV":"A New Hope","Episode_V":"The Empire Strikes Back","Episode_VI":"Return of the Jedi"}
 sortby = ["Return of the Jedi","The Empire Strikes Back","A New Hope","Revenge of the Sith","Attack of the Clones","The Phantom Menace"]
-fdf = (
+gdf = (
   cdf.filter(pl.all_horizontal(cs.starts_with("seen_")==1))
   .select(cs.starts_with("rank_"))
 )
-gdf = (
-  fdf.with_columns(
+hdf = (
+  gdf.with_columns(
     pl.coalesce(
       pl.when(pl.col(c) == 1).then(pl.lit(c.removeprefix("rank_")))
-      for c in fdf.columns if c.startswith("rank_")
+      for c in gdf.columns if c.startswith("rank_")
     )
   )
   .select("literal")
@@ -291,14 +230,14 @@ gdf = (
   .sort("literal")
 )
 (
-  ggplot(edf,aes(x="Percentage",y="Answer"))
+  ggplot(fdf,aes(x="Percentage",y="Answer"))
   +geom_bar(stat="identity",width=0.5)
   +geom_text(
       aes(label="Percentage"),
       nudge_x=3,
       size=10
   )
-  +expand_limits(x=edf["Percentage"].max()+5)
+  +expand_limits(x=fdf["Percentage"].max()+5)
   +labs(
     title="Who Shot First?",
     subtitle="According to 817 respondents"
@@ -312,14 +251,14 @@ gdf = (
   +coord_fixed(ratio=6)
 ).show()
 (
-  ggplot(gdf,aes(x="len",y="literal"))
+  ggplot(hdf,aes(x="len",y="literal"))
   +geom_bar(stat="identity",width=0.5)
   +geom_text(
       aes(label="len"),
       nudge_x=3,
       size=10
   )
-  +expand_limits(x=edf["Percentage"].max()+5)
+  +expand_limits(x=fdf["Percentage"].max()+5)
   +labs(
     title="What's the Best 'Star Wars' Movie?",
     subtitle="Of 462 respondents who have seen all six movies"
@@ -336,4 +275,37 @@ gdf = (
 
 ## Results
 
-_Machine learning models were trained on a databse on a Star Wars survey, and little was found relating approval of Star Wars and household income. To check this finding, charts were made and compared with charts made by external data science groups to ensure data was handled in a proper manner. After approving the data contained here, a final conclusion can be made that there is little to no correlation between household income and approval of the Star Wars franchise. A small subsector may be correlated, but there are other factors in which can be better related to household income._
+_A small amount of tinkering was done on the machine learning models, however non-extensive. It was found that most models averaged around 55% accurate. The top performing model is seen to be the Random Forest model. It achieved a 60% accuracy at a lower test size and higher tree depth. Such a low accuracy score can indicate that Star Wars surveying cannot sufficiently indicate household income. As seen in the table below, the two most important features to the models were age and education level, even if their importance was not extraordinarily significant (a 1 means perfect significance)._
+
+```{python}
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report
+from sklearn.inspection import permutation_importance
+import warnings
+warnings.filterwarnings('ignore', category=UserWarning)
+modelResults = pl.DataFrame({
+  "Models": ["Random Forest","XGBoost","Naive Bayes","Gradient Boosting"],
+  "Accuracy":[accuracy_score(y_test,forestPredict),accuracy_score(y_test,xgbPredict),accuracy_score(y_test,NBPredict),accuracy_score(y_test,gradientBoostPredict)]
+}).sort(by=["Accuracy"],descending=True).show()
+print(f"Classification Report for Random Forest:\n{classification_report(y_test,forestPredict)}")
+importances = permutation_importance(forestModel,X_test,y_test,n_repeats=10,random_state=0)
+edf = (
+  pl.DataFrame({
+    "Feature":X_test.columns,
+    "Importance":importances.importances_mean
+  })
+  .sort("Importance", descending=True)
+  .head(10)
+)
+(
+  ggplot(edf,aes(x="Feature",y="Importance"))
+  +geom_bar(stat="identity")
+  +labs(
+    title="Most important features for household income"
+  )
+).show()
+```
+
+## Conclusion
+
+_Machine learning models were trained on a database on a Star Wars survey, and little was found relating approval of Star Wars and household income. To check this finding, charts were made and compared with charts made by external data science groups to ensure data was handled in a proper manner. After approving the data contained here, a final conclusion can be made that there is little to no correlation between household income and approval of the Star Wars franchise. A small subsector may be correlated, but there are other factors in which can be better related to household income._
