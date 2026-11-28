@@ -162,7 +162,7 @@ cdf = (
     cs.starts_with("rank_Episode").cast(pl.Int8),
     pl.col("fav_Han_Solo","fav_Luke_Skywalker","fav_Princess_Leia_Organa","fav_Anakin_Skywalker","fav_Obi_Wan_Kenobi","fav_Emperor_Palpatine","fav_Darth_Vader","fav_Lando_Calrissian","fav_Boba_Fett","fav_C-3P0","fav_R2_D2","fav_Jar_Jar_Binks","fav_Padme_Amidala","fav_Yoda").replace(favorabilitymap).cast(pl.Int8),
     #pl.col("who_shot_first").replace(hanshotfirst).cast(pl.Int8),
-    # pl.col("gender").replace(gendermap).cast(pl.Int8),
+    #pl.col("gender").replace(gendermap).cast(pl.Int8),
     pl.col("age").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().cast(pl.Float16),
     pl.col("household_income").fill_null(0).str.replace_all(",","").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().round().cast(pl.Int32),
     pl.col("education").replace(edumap).cast(pl.Int8),
@@ -241,6 +241,96 @@ modelResults = pl.DataFrame({
   "Models": ["Random Forest","XGBoost","Naive Bayes","Gradient Boosting"],
   "Accuracy":[accuracy_score(y_test,forestPredict),accuracy_score(y_test,xgbPredict),accuracy_score(y_test,NBPredict),accuracy_score(y_test,gradientBoostPredict)]
 }).sort(by=["Accuracy"],descending=True).show()
+```
+
+```{python}
+edf = (
+  cdf.pivot(
+    on="who_shot_first",
+    index="respondentid",
+    aggregate_function="len"
+  )
+  .select(cs.starts_with("location"))
+  .with_columns(
+    cs.matches("^location_").name.replace(r"^location_", "")
+  )
+  .drop(cs.starts_with("location"))
+  .sum()
+  .with_columns(
+    ((pl.col("*")/pl.sum_horizontal(pl.col("*")))*100).round().cast(pl.Int8)
+  )
+  .unpivot(
+    variable_name="Answer",
+    value_name="Percentage"
+  )
+)
+episodemap = {"Episode_I":"The Phantom Menace","Episode_II":"Attack of the Clones","Episode_III":"Revenge of the Sith","Episode_IV":"A New Hope","Episode_V":"The Empire Strikes Back","Episode_VI":"Return of the Jedi"}
+sortby = ["Return of the Jedi","The Empire Strikes Back","A New Hope","Revenge of the Sith","Attack of the Clones","The Phantom Menace"]
+fdf = (
+  cdf.filter(pl.all_horizontal(cs.starts_with("seen_")==1))
+  .select(cs.starts_with("rank_"))
+)
+gdf = (
+  fdf.with_columns(
+    pl.coalesce(
+      pl.when(pl.col(c) == 1).then(pl.lit(c.removeprefix("rank_")))
+      for c in fdf.columns if c.startswith("rank_")
+    )
+  )
+  .select("literal")
+  .with_columns(
+    pl.col("literal").replace(episodemap)
+  )
+  .group_by("literal")
+  .len()
+  .with_columns(
+    ((pl.col("len")/pl.col("len").sum())*100).round().cast(pl.Int8),
+    pl.col("literal").cast(pl.Enum(sortby))
+  )
+  .sort("literal")
+)
+(
+  ggplot(edf,aes(x="Percentage",y="Answer"))
+  +geom_bar(stat="identity",width=0.5)
+  +geom_text(
+      aes(label="Percentage"),
+      nudge_x=3,
+      size=10
+  )
+  +expand_limits(x=edf["Percentage"].max()+5)
+  +labs(
+    title="Who Shot First?",
+    subtitle="According to 817 respondents"
+  )
+  +theme(
+    axis_title=element_blank(),
+    axis_text_x=element_blank(),
+    axis_ticks=element_blank(),
+    plot_background=element_rect(fill='#d7d7d7')
+  )
+  +coord_fixed(ratio=6)
+).show()
+(
+  ggplot(gdf,aes(x="len",y="literal"))
+  +geom_bar(stat="identity",width=0.5)
+  +geom_text(
+      aes(label="len"),
+      nudge_x=3,
+      size=10
+  )
+  +expand_limits(x=edf["Percentage"].max()+5)
+  +labs(
+    title="What's the Best 'Star Wars' Movie?",
+    subtitle="Of 462 respondents who have seen all six movies"
+  )
+  +theme(
+    axis_title=element_blank(),
+    axis_text_x=element_blank(),
+    axis_ticks=element_blank(),
+    plot_background=element_rect(fill='#d7d7d7')
+  )
+  +coord_fixed(ratio=6)
+).show()
 ```
 
 ## Results
