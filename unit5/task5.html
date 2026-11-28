@@ -2225,7 +2225,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page">
       <div class="quarto-title-block"><div><h1 class="title">Client Report - Star Wars for Dummies</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> See code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
-            <p class="subtitle lead">Unit 5 Task 3</p>
+            <p class="subtitle lead">Unit 5</p>
                       </div>
   </div>
     
@@ -2262,7 +2262,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
   </ul>
 </nav>
-<div id="46ed3587" class="cell" data-execution_count="1">
+<div id="2d3b5a09" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl </span>
@@ -2314,7 +2314,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
 <p><em>This first chunk of code gleans first and last names from various email types. This is for user convenience rather than a machine learning algorithm.</em></p>
-<div id="63d6c4b3" class="cell" data-execution_count="2">
+<div id="fbcf39fd" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>regexmap <span class="op">=</span> [<span class="vs">r&#39;</span><span class="fu">(?i)</span><span class="kw">(</span><span class="pp">[A-Z]</span><span class="op">+</span><span class="kw">)</span><span class="vs">&#39;</span>,<span class="vs">r&#39;</span><span class="pp">[</span><span class="ch">\.</span><span class="pp">_0-9]</span><span class="fu">(?i)</span><span class="kw">(</span><span class="pp">[A-Z]</span><span class="op">+</span><span class="kw">)</span><span class="vs">&#39;</span>,<span class="vs">r&#39;@</span><span class="fu">(?i)</span><span class="kw">(</span><span class="pp">[A-Z]</span><span class="op">+</span><span class="kw">)</span><span class="vs">&#39;</span>]</span>
@@ -2440,7 +2440,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p><em>This chunk of code is a compilation of numerical replacements for non-numeric yet easily translatable items such as a range of favorability or level of education. These replacements will be beneficial to the machine as their value directly correlates with the string option. The remaining string options will be cared for in the next code block.</em></p>
-<div id="66766853" class="cell" data-execution_count="3">
+<div id="a840286e" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>yesnomap <span class="op">=</span> {<span class="va">None</span>:<span class="dv">0</span>,<span class="st">&quot;No&quot;</span>:<span class="dv">0</span>,<span class="st">&quot;Yes&quot;</span>:<span class="dv">1</span>}</span>
@@ -3066,7 +3066,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p><em>The remaining string values do not have any spectrum numerically, so must be cared for using OneHotEncoding. It creates new columns for each string value of the original dataframe, assigning 1 if it was the value listed in the column, 0 if otherwise. This will be more beneficial to the machine learning model as it indicates no correlation or equal correlation between all previous string values.</em></p>
-<div id="78c88d54" class="cell" data-execution_count="4">
+<div id="a8fb6ea4" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> OneHotEncoder</span>
@@ -3458,7 +3458,7 @@ white-space: pre-wrap;
 </div>
 </div>
 <p><em>This chunk of code trains four different models on the data above. It compares the makes_over_50k column with all other columns to create the best model of its type. See each model’s accuracy in the <strong>Results</strong> section.</em></p>
-<div id="7bbea69a" class="cell" data-execution_count="5">
+<div id="a0bf80c3" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
@@ -3487,7 +3487,7 @@ white-space: pre-wrap;
 </details>
 </div>
 <p><em>An ABC News subsection, 538, performed an analysis on the same dataset as this task has. Two of the tables listed on that archive have been recreated here to prove proper data cleansing. The first dataset is the famous question: “Who shot first?” As seen in the chart, those of who understood the question answered majority that Han shot first (see the Mos Eisley cantina scene in Star Wars: A New Hope). However, a third of surveyors did not understand the question. The following table is surveyed from only those who have watched all six of the major Star Wars films. Each was invited to rank each film, and the favorite was the film they rated 1. When looking at the chart, the original trilogy ranked much higher than the prequels, Empire Strikes Back being the most popular. When comparing these charts to the <a href="https://byuistats.github.io/M335/star_wars_article_538.html">original website</a> all data matches except the percentage for Return of the Jedi. This is likely due to a rounding error. However, it is only off by one point, and on top of the matching data for the remaining charts, this concludes that the data was cleaned and wrangled well.</em></p>
-<div id="991306ae" class="cell" data-execution_count="6">
+<div id="1eb5f389" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fdf <span class="op">=</span> (</span>
@@ -3588,7 +3588,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="vESa8n"></div>
+          <div id="xJOmFa"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3613,7 +3613,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("vESa8n");
+   const containerDiv = document.getElementById("xJOmFa");
    let fig = null;
    
    function renderPlot() {
@@ -3756,7 +3756,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="O8hIvC"></div>
+          <div id="ZQOsh5"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3781,7 +3781,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("O8hIvC");
+   const containerDiv = document.getElementById("ZQOsh5");
    let fig = null;
    
    function renderPlot() {
@@ -3928,7 +3928,7 @@ white-space: pre-wrap;
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <p><em>A small amount of tinkering was done on the machine learning models, however non-extensive. It was found that most models averaged around 55% accurate. The top performing model is seen to be the Random Forest model. It achieved a 60% accuracy at a lower test size and higher tree depth. Such a low accuracy score can indicate that Star Wars surveying cannot sufficiently indicate household income. As seen in the table below, the two most important features to the models were age and education level, even if their importance was not extraordinarily significant (a 1 means perfect significance).</em></p>
-<div id="8910f623" class="cell" data-execution_count="7">
+<div id="d65b0e99" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> accuracy_score</span>
@@ -4021,7 +4021,7 @@ weighted avg       0.60      0.57      0.56       164
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="8d7LDL"></div>
+          <div id="k4Gslz"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4046,7 +4046,7 @@ weighted avg       0.60      0.57      0.56       164
        };
    }
    
-   const containerDiv = document.getElementById("8d7LDL");
+   const containerDiv = document.getElementById("k4Gslz");
    let fig = null;
    
    function renderPlot() {
