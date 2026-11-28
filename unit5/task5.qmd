@@ -109,7 +109,7 @@ df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_nam
 
 ## Executive Summary
 
-_type your write-up and analysis here_
+_This report covers the cleaning, wrangling, correlating and analyzing of a Star Wars dataset. It begins with organizing and extracting first names, then preparing for machine learning by converting all non-numeric values into meaningful numeric values, then training and evaluating different machine learning models, and then comparing this report with another report on the same dataset._
 
 
 
@@ -243,6 +243,7 @@ modelResults = pl.DataFrame({
 }).sort(by=["Accuracy"],descending=True).show()
 ```
 
+_An ABC News subsection, 538, performed an analysis on the same dataset as this task has. Two of the tables listed on that archive have been recreated here to prove proper data cleansing. The first dataset is the famous question: "Who shot first?" As seen in the chart, those of who understood the question answered majority that Han shot first (see the Mos Eisley cantina scene in Star Wars: A New Hope). However, a third of surveyors did not understand the question. The following table is surveyed from only those who have watched all six of the major Star Wars films. Each was invited to rank each film, and the favorite was the film they rated 1. When looking at the chart, the original trilogy ranked much higher than the prequels, Empire Strikes Back being the most popular. When comparing these charts to the [original website](https://byuistats.github.io/M335/star_wars_article_538.html) all data matches except the percentage for Return of the Jedi. This is likely due to a rounding error. However, it is only off by one point, and on top of the matching data for the remaining charts, this concludes that the data was cleaned and wrangled well._
 ```{python}
 edf = (
   cdf.pivot(
@@ -335,4 +336,4 @@ gdf = (
 
 ## Results
 
-_type your report here_
+_Machine learning models were trained on a databse on a Star Wars survey, and little was found relating approval of Star Wars and household income. To check this finding, charts were made and compared with charts made by external data science groups to ensure data was handled in a proper manner. After approving the data contained here, a final conclusion can be made that there is little to no correlation between household income and approval of the Star Wars franchise. A small subsector may be correlated, but there are other factors in which can be better related to household income._
