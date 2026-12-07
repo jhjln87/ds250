@@ -40,19 +40,19 @@ adf = pl.read_csv("dwellings_neighborhoods_ml.csv")
 
 1. __Join the dwellings_neighborhoods_ml.csv data to the dwelling_ml.csv on the parcel column to create a new dataset. Duplicate the code for the model you recommended in the previous taskn above and update it to use this data. Explain the differences and if this changes the model you recomend to the Client.__
 
-_In efforts to keep the model as similar as the original model, the only changes made to this new model was the data, and later the features. When performing the exact same machine learning model (Random Forest) the accuracy actually fell by 0.8%. However, after including all the features from dwellings\_neighborhoods the accuracy rose by 1.1%. The charts below show a plethora of metrics but the most important may be the accuracy, precision, and recall. Notice how when we join the dataframes the metrics drop by a tiny amount, but after adding all of the features from dwellings\_neighborhoods it jumps a bit higher than the original._
+_In efforts to keep the model as similar as the original model, the only changes made to this new model was the data, and later the features. After including all the features from dwellings\_neighborhoods the accuracy rose by 1%. The charts below show a plethora of metrics but the most important may be the accuracy, precision, and recall. Notice how when we join the dataframes the metrics drop by a tiny amount, but after adding all of the features from dwellings\_neighborhoods it jumps a bit higher than the original._
 _It would not be recommended to change models, as the metrics have not fallen very far, but in fact improved a bit. Recall Unit 4's task 3. It was found that Random Forest was the most effective model for the original data set. Seeing the improvements new features add, Random Forest is likely still the best model for this addition._
 ```{python}
-#this code is so bad i am sorry
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 from sklearn.inspection import permutation_importance
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
+from sklearn.metrics import accuracy_score
 
 def prenteval(y_true, y_pred, label=""):
     print(f"{label} \n{classification_report(y_true, y_pred)}")
-def runmymodelbleareghdfa(data, featuress, label=""):
+def run_rf_model(data, featuress, label=""):
     X_train, X_test, y_train, y_test = train_test_split(
       data.select(featuress),
       data["before1980"],
@@ -65,20 +65,21 @@ def runmymodelbleareghdfa(data, featuress, label=""):
     prenteval(y_test, y_hat, label)
 
 features = ["arcstyle_ONE-STORY","gartype_Att","quality_C","livearea","finbsmnt","numbaths"]
+adf = adf.unique(subset=["parcel"], keep="first", maintain_order=True)
 bdf = df.join(
     adf,
     on="parcel",
     how="inner"
 )
-runmymodelbleareghdfa(df,features,"1. Original df (6 features):")
-runmymodelbleareghdfa(bdf,features,"2. Joined df (6 features):")
+run_rf_model(df,features,"1. Original df (6 features):")
+run_rf_model(bdf,features,"2. Joined df (6 features, de-duplicated):")
 features += [col for col in adf.columns if col != "parcel"]
-runmymodelbleareghdfa(bdf,features,"3. Joined df (+ neighborhoods):")
+run_rf_model(bdf,features,"3. Joined df (+ neighborhoods, de-duplicated):")
 ```
 
 1. __Can you build a model that predicts the year a house was built? Note this is a regression ML model, not a classifier. Report appropriate evaluation metrics for the model. Explain the model and the evaluation metrics you used to determine if the model is good.__
 
-_The model chosen was the regression version of the XGBoost model from unit 4 task 3. Time was taken to optimize the model for best performance through passing many features into the model, and much tweaking of model parameters. Below may be seen the metrics for the model, including the average error, meaning the model was typically off by a little under 7.5 years. This is quite a good error margin as the database includes homes over nearly a 200 year period. Below is also seen the R2 score, a score of 1 means the model guessed each year perfectly and a score of 0 means the model guessed every year incorrectly. However, a score of perfect 1 also may be a sign of overfitting, tailoring the model for this dataset but possibly failing at any additional data points. The score of 0.86 indicates the features given are a strong fit for the model._
+_The model chosen was the regression version of the XGBoost model from unit 4 task 3. Time was taken to optimize the model for best performance through passing many features into the model, and much tweaking of model parameters. Below may be seen the metrics for the model, including the average error, meaning the model was typically off by a little under 7.5 years. This is quite a good error margin as the database includes homes over nearly a 200 year period. Below is also seen the R2 score, a R² value of 1 indicates perfect predictions, whereas a R² of 0 means the model performs no better than a baseline that predicts the average year for every home. However, a score of perfect 1 also may be a sign of overfitting, tailoring the model for this dataset but possibly failing at any additional data points. The score of 0.86 indicates the features given are a strong fit for the model._
 _Also below is a chart, for visualization purpose. The chart selected 25 data points at random and compared the predicted year vs. the actual year built. As seen, a majority of the predictions are within less than 5 years, further indicating model accuracy. However, there may be a few outliers of up to 100 years. This could indicate either model inaccuracy and further tweaking needed, or that the data base did not have sufficient information to handle outliers._
 ```{python}
 from xgboost import XGBRegressor

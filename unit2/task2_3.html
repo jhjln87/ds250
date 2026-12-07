@@ -2261,7 +2261,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#aggregate-monthly-delays" id="toc-aggregate-monthly-delays">Aggregate monthly delays</a></li>
   </ul>
 </nav>
-<div id="f3404f41" class="cell" data-execution_count="1">
+<div id="383ff71b" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2274,7 +2274,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="23dc10be" class="cell" data-execution_count="2">
+<div id="3975a345" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json&quot;</span></span>
@@ -2288,7 +2288,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Convert values to missing</strong> Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN’s to null). Describe your process for finding values that needed to be changed, and how you changed them.</li>
 </ol>
 <p><em>The first thing done for this process was to ensure all non-values were set to</em> null <em>. Values such as -999, 1500+ and n/a were replaced with</em> null <em>. Then, all values were filtered so that only rows with a null value remained. Seen below is the very first line of this filtered dataset, in raw JSON format. See that there is a </em> null <em>in the num_of_delays_carrier and num_of_delays_late_aircraft values.</em></p>
-<div id="6e402de7" class="cell" data-execution_count="3">
+<div id="4e7113a4" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>adf <span class="op">=</span> (</span>
@@ -2314,7 +2314,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Filling in missing data</strong> For all the “minutes_delayed” columns, fill in any missing values with the median of that column. For the “num_of” columns, fill in missing values with that column’s mean.</li>
 </ol>
 <p><em>This time, the values were filled rather than emptied. As seen in the raw JSON, the values which used to be</em> null <em>are now numeric values.</em></p>
-<div id="82c9b929" class="cell" data-execution_count="4">
+<div id="1decafc1" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cdf <span class="op">=</span> (</span>
@@ -2337,8 +2337,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol start="3" type="1">
 <li><strong>Display a histogram for num_of_delays_carrier and for minutes_delayed_nas (2 separate histograms in total). Comment on the shape of each one. Also report the mean of each of these columns now that missing values have been filled in.</strong></li>
 </ol>
-<p><em>Both histograms generally follow a skewed left shape, aside from an outlier in the delays caused by carriers. This general shape indicates that a majority of the aggregations are generally smaller, further indicating that delays are more commonly less severe and/or common. Also seen is a vertical line indicating the mean (average) of these delays. As seen in these lines, the average delay caused by carriers is 691.3 and the average delay caused by NAS is 69,682.7</em></p>
-<div id="af3dacd7" class="cell" data-execution_count="5">
+<p><em>Both histograms are strongly right-skewed (positively), with the majority of monthly airport observations near the lower end of the scale and a long tail stretching out toward higher values. This shape occurs because most airport months experience moderate delay volumes, while a smaller portion of observations; such as major airports, peak travel months, or periods affected by airspace congestion, and weather disruptions; aggregate large delay counts and minutes. This pulls the mean to the right of the median. The vertical red line on each plot marks the average after imputation. The average monthly number of carrier delays is 691.3 flights and the average monthly NAS delay duration is 69,682.7 minutes.</em></p>
+<div id="ba5979d8" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>carrier_mean <span class="op">=</span> cdf.select(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).mean()).item()</span>
@@ -2374,7 +2374,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="lUz2m2"></div>
+          <div id="hI8j42"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2399,7 +2399,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("lUz2m2");
+   const containerDiv = document.getElementById("hI8j42");
    let fig = null;
    
    function renderPlot() {
@@ -2552,7 +2552,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="xYAtQ9"></div>
+          <div id="tngEkj"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2577,7 +2577,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("xYAtQ9");
+   const containerDiv = document.getElementById("tngEkj");
    let fig = null;
    
    function renderPlot() {

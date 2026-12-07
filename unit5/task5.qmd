@@ -73,8 +73,13 @@ df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_nam
 
 ## Executive Summary
 
-_This report covers the cleaning, wrangling, correlating and analyzing of a Star Wars dataset. It begins with organizing and extracting first names, then preparing for machine learning by converting all non-numeric values into meaningful numeric values, then training and evaluating different machine learning models, and then comparing this report with another report on the same dataset._
-As requested in the task requirements, it must be indicated whether this document fulfills the stretch assignment. This indicates that it does fulfill the stretch assignment.
+Predict whether a Star Wars survey respondent earns $50,000 or more per year using their movie viewing history, rankings, character favorability ratings, and demographics.
+
+Using the FiveThirtyEight Star Wars survey dataset, filtered to respondents who saw at least one film, reported valid rankings, and listed household income.
+
+Across four classifiers (Random Forest, Gradient Boosting, XGBoost, and Gaussian Naive Bayes), predictive accuracy remains in the low 60% range, confirming that Star Wars preferences alone have weak predictive power for household income compared to demographic indicators like education and age.
+
+This report explicitly confirms that the Stretch assignment was completed.
 
 
 
@@ -123,7 +128,7 @@ cdf = (
     cs.starts_with("rank_Episode").cast(pl.Int8),
     pl.col("fav_Han_Solo","fav_Luke_Skywalker","fav_Princess_Leia_Organa","fav_Anakin_Skywalker","fav_Obi_Wan_Kenobi","fav_Emperor_Palpatine","fav_Darth_Vader","fav_Lando_Calrissian","fav_Boba_Fett","fav_C-3P0","fav_R2_D2","fav_Jar_Jar_Binks","fav_Padme_Amidala","fav_Yoda").replace(favorabilitymap).cast(pl.Int8),
     pl.col("age").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().cast(pl.Float16),
-    pl.col("household_income").fill_null(0).str.replace_all(",","").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().round().cast(pl.Int32),
+    pl.col("household_income").str.replace_all(",","").str.extract_all(r"\d+").cast(pl.List(pl.Float64)).list.mean().round().cast(pl.Int32),
     pl.col("education").replace(edumap).cast(pl.Int8),
   )
   .drop("seen_any")
@@ -138,11 +143,11 @@ from sklearn.preprocessing import OneHotEncoder
 performOn = ["who_shot_first","gender","location"]
 ohe = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
 new = pl.from_numpy(
-  ohe.fit_transform(cdf[performOn]),
+  ohe.fit_transform(cdf.drop_nulls(subset=["household_income"])[performOn]),
   schema=ohe.get_feature_names_out(performOn).tolist()
 ).cast(pl.Int8)
 ddf = (
-  cdf.hstack(new)
+  cdf.drop_nulls(subset=["household_income"]).hstack(new)
   .with_columns(
     pl.when(pl.col("household_income")>=5e4)
     .then(1)
@@ -185,24 +190,14 @@ gradientBoostPredict = gradientBoostModel.predict(X_test)
 _An ABC News subsection, 538, performed an analysis on the same dataset as this task has. Two of the tables listed on that archive have been recreated here to prove proper data cleansing. The first dataset is the famous question: "Who shot first?" As seen in the chart, those of who understood the question answered majority that Han shot first (see the Mos Eisley cantina scene in Star Wars: A New Hope). However, a third of surveyors did not understand the question. The following table is surveyed from only those who have watched all six of the major Star Wars films. Each was invited to rank each film, and the favorite was the film they rated 1. When looking at the chart, the original trilogy ranked much higher than the prequels, Empire Strikes Back being the most popular. When comparing these charts to the [original website](https://byuistats.github.io/M335/star_wars_article_538.html) all data matches except the percentage for Return of the Jedi. This is likely due to a rounding error. However, it is only off by one point, and on top of the matching data for the remaining charts, this concludes that the data was cleaned and wrangled well._
 ```{python}
 fdf = (
-  cdf.pivot(
-    on="who_shot_first",
-    index="respondentid",
-    aggregate_function="len"
-  )
-  .select(cs.starts_with("location"))
+  cdf.filter(pl.col("who_shot_first").is_not_null())
+  .group_by("who_shot_first")
+  .len()
   .with_columns(
-    cs.matches("^location_").name.replace(r"^location_", "")
+    ((pl.col("len") / pl.col("len").sum()) * 100).round().cast(pl.Int8).alias("Percentage")
   )
-  .drop(cs.starts_with("location"))
-  .sum()
-  .with_columns(
-    ((pl.col("*")/pl.sum_horizontal(pl.col("*")))*100).round().cast(pl.Int8)
-  )
-  .unpivot(
-    variable_name="Answer",
-    value_name="Percentage"
-  )
+  .rename({"who_shot_first": "Answer"})
+  .sort("Percentage", descending=True)
 )
 episodemap = {"Episode_I":"The Phantom Menace","Episode_II":"Attack of the Clones","Episode_III":"Revenge of the Sith","Episode_IV":"A New Hope","Episode_V":"The Empire Strikes Back","Episode_VI":"Return of the Jedi"}
 sortby = ["Return of the Jedi","The Empire Strikes Back","A New Hope","Revenge of the Sith","Attack of the Clones","The Phantom Menace"]
@@ -224,7 +219,7 @@ hdf = (
   .group_by("literal")
   .len()
   .with_columns(
-    ((pl.col("len")/pl.col("len").sum())*100).round().cast(pl.Int8),
+    ((pl.col("len")/pl.col("len").sum())*100).round().cast(pl.Int8).alias("pct"),
     pl.col("literal").cast(pl.Enum(sortby))
   )
   .sort("literal")
@@ -251,14 +246,14 @@ hdf = (
   +coord_fixed(ratio=6)
 ).show()
 (
-  ggplot(hdf,aes(x="len",y="literal"))
+  ggplot(hdf,aes(x="pct",y="literal"))
   +geom_bar(stat="identity",width=0.5)
   +geom_text(
-      aes(label="len"),
+      aes(label="pct"),
       nudge_x=3,
       size=10
   )
-  +expand_limits(x=fdf["Percentage"].max()+5)
+  +expand_limits(x=hdf["pct"].max()+5)
   +labs(
     title="What's the Best 'Star Wars' Movie?",
     subtitle="Of 462 respondents who have seen all six movies"
@@ -275,7 +270,7 @@ hdf = (
 
 ## Results
 
-_A small amount of tinkering was done on the machine learning models, however non-extensive. It was found that most models averaged around 55% accurate. The top performing model is seen to be the Random Forest model. It achieved a 60% accuracy at a lower test size and higher tree depth. Such a low accuracy score can indicate that Star Wars surveying cannot sufficiently indicate household income. As seen in the table below, the two most important features to the models were age and education level, even if their importance was not extraordinarily significant (a 1 means perfect significance)._
+_A small amount of tinkering was done on the machine learning models, however non-extensive. It was found that most models averaged around 60% accurate. The top performing model is seen to be the Random Forest model. It achieved a 66% accuracy at a lower test size and higher tree depth. Such a low accuracy score can indicate that Star Wars surveying cannot sufficiently indicate household income. As seen in the table below, the two most important features to the models were age and education level, even if their importance was not extraordinarily significant (a 1 means perfect significance). Permutation importance on the Random Forest classifier highlights demographic variables such as education level and age (alongside select favorability items) as the strongest predictors, though overall feature importances remain small._
 
 ```{python}
 from sklearn.metrics import accuracy_score
@@ -308,4 +303,4 @@ edf = (
 
 ## Conclusion
 
-_Machine learning models were trained on a database on a Star Wars survey, and little was found relating approval of Star Wars and household income. To check this finding, charts were made and compared with charts made by external data science groups to ensure data was handled in a proper manner. After approving the data contained here, a final conclusion can be made that there is little to no correlation between household income and approval of the Star Wars franchise. A small subsector may be correlated, but there are other factors in which can be better related to household income._
+_All four classifiers were trained and evaluated strictly on valid income labels. Reproducing the FiveThirtyEight validation charts confirmed the integrity of the underlying survey data, while the updated modeling results demonstrate that Star Wars preferences and fan engagement have weak predictive power for household income compared to standard socioeconomic indicators like education and age. Future work could focus on feature selection, regularization, or incorporating richer socioeconomic variables rather than entertainment preferences to improve income classification._

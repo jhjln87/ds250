@@ -115,18 +115,18 @@ df.head()
 
 4. __Using the new weather variable calculated above, create a boxplot showing the distribution of flights delayed by weather for each season. Describe what you learn from this graph.__    
 
-_As described in the prompts above, a dataset on airports has been wrangled to condense months into specific seasons, and correct discrepancies. As seen in prompt 3, delay due to weather is noticeably higher in the darker months (fall and winter) than the others. Spring can be seen to have the lowest average delay and the lowest extreme delay. This can indicate that the most reliable time to fly may be in the Spring months (April-June)._
+_After wrangling the dataset into four seasons and scaling flight counts into thousands, the boxplot compares the monthly distribution of weather-delayed flights (combining both all weather impacts) per airport across seasons. Winter and Fall experience higher median counts of weather-delayed flights and wider variation than Spring and Summer. Spring (April–June) and Summer (July–September) show the lowest median numbers of delayed flights, suggesting that Spring and Summer generally experience fewer weather related flight disruptions for typical months._
 
-_It may be noticed that some of these numbers are in the hundreds of thousands, and it must be addressed that these delays are aggregated among sometimes a hundred plane gates at a time, and aggregated among an entire month. Because of this, it can be calculated that a statistic of 450,000 minutes delay averages out to an 18 minute delay in an average airport and a 9 minute delay in larger airports such as LAX; per plane._
+_Because each data point represents an entire month's worth of delayed flights for a single airport (measured in thousands of flights), the typical airport experiences roughly 1,000 to 3,500 weather delayed flights (per month) depending on the season. However, every season contains outliers reaching roughly 10,000 to 16,000 delayed flights in a single month—reflecting major hub airports during severe weather events or peak travel periods._
 
-_Observing numerically, most of the averages are similar, all plus or minus 3,000 minutes of the other. This could indicate that weather may only affect delay in extreme cases. This could further be proven by noting that the original data file only tracked delay in extreme weather._
+_Overall, while median weather-delayed flight counts remain within a relatively narrow range across all four seasons, the upward shift in both medians and upper quartiles during Fall and Winter confirms that colder and transitional months consistently generate higher volumes of weather-delayed flights._
 
 ```{python}
 aplot = (
   ggplot(df,aes(x="Season",y="num_of_delays_weather_all"))
   +geom_boxplot()
   +labs(
-    title="How often is a plane delayed?",
+    title="Weather-Delayed Flights by Season",
     y="Weather-Delayed Flights (thousands)"
   )
 )

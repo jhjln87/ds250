@@ -2260,7 +2260,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#individual-airports" id="toc-individual-airports">Individual airports</a></li>
   </ul>
 </nav>
-<div id="5411689c" class="cell" data-execution_count="1">
+<div id="a59b066a" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2273,7 +2273,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="1da6091a" class="cell" data-execution_count="2">
+<div id="0f217123" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json&quot;</span></span>
@@ -2282,17 +2282,18 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#code used in task 2:3</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  df.with_columns(cs.starts_with(<span class="st">&quot;num_of&quot;</span>,<span class="st">&quot;minutes&quot;</span>).replace(<span class="op">-</span><span class="dv">999</span>,<span class="va">None</span>))</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  .with_columns(</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    pl.when(cs.starts_with(<span class="st">&quot;minutes&quot;</span>).is_null())</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    .then(cs.starts_with(<span class="st">&quot;minutes&quot;</span>).median())</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    .otherwise(cs.starts_with(<span class="st">&quot;minutes&quot;</span>)),</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    pl.when(cs.starts_with(<span class="st">&quot;num_of&quot;</span>).is_null())</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    .then(cs.starts_with(<span class="st">&quot;num_of&quot;</span>).mean())</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    .otherwise(cs.starts_with(<span class="st">&quot;num_of&quot;</span>))</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  .with_columns(cs.starts_with(<span class="st">&quot;num_of&quot;</span>,<span class="st">&quot;minutes&quot;</span>).cast(pl.String).<span class="bu">str</span>.replace(<span class="st">&quot;1500+&quot;</span>,<span class="st">&quot;1500&quot;</span>,literal<span class="op">=</span><span class="va">True</span>).cast(pl.Float32))</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  df.with_columns(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    cs.starts_with(<span class="st">&quot;num_of&quot;</span>, <span class="st">&quot;minutes&quot;</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      .cast(pl.String)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      .replace({<span class="st">&quot;-999&quot;</span>: <span class="va">None</span>, <span class="st">&quot;1500+&quot;</span>: <span class="va">None</span>, <span class="st">&quot;n/a&quot;</span>: <span class="va">None</span>})</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      .cast(pl.Float64),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;month&quot;</span>).replace({<span class="st">&quot;n/a&quot;</span>: <span class="va">None</span>})</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  .with_columns(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    cs.starts_with(<span class="st">&quot;minutes&quot;</span>).fill_null(cs.starts_with(<span class="st">&quot;minutes&quot;</span>).median()),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    cs.starts_with(<span class="st">&quot;num_of&quot;</span>).fill_null(strategy<span class="op">=</span><span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="worst-delay-types" class="level2">
@@ -2300,10 +2301,10 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol type="1">
 <li><strong>Which delay is the worst delay?</strong> Keep working with the cleaned dataset you created in the previous task. Compare the proportion of flights delayed due to Carrier, to Security, and to Late Aircraft. Show this comparison in a Chart and a Table. Describe your results.</li>
 </ol>
-<p><em>As seen in the below chart, delays are most commonly due to individual aircrafts. The next most common is due to carriers as a whole, and both wholly trump delays due to security. This can be further observed in the chart where we can actually understand numerically. Security delays only happen 5000 times across all airports and all years throughout the data set, yielding to only 0.29% of all delays.</em></p>
-<p><em>It must be noted that in the pie chart, it seems as if there is no slice for security, this is due to its size compared to the other two. Pay close attention to the distance between the other two silces and you will notice that one divider seems to be larger than the other. This is where the slice for security based delays reside. This further argues for its insignificance.</em></p>
+<p><em>All percentages below are calculated relative to the sum of the three selected delay categories (num_of_delays_carrier, num_of_delays_security, and num_of_delays_late_aircraft), rather than total flights or all five BTS delay categories.</em></p>
+<p><em>As seen in the chart and table below, delays among these three categories are most commonly due to late-arriving aircraft, followed by carrier-related delays, while security delays account for a negligible percentage of the selected delays. Because the security share is so small, its slice in the pie chart appears only as a thin line between the two dominant categories.</em></p>
 <p><em>AI use reflection</em> <strong>Link</strong> to the original chat: https://share.gemini.google/8y6cafiNcvF2 <strong>The Process</strong> At first, I was a bit confused about the sub-task presented, and due to a long day, didn’t have much critical thinking left. I turned to AI to help me understand what I was supposed to do. I also used it to help me construct a pie chart. <strong>The Impact</strong> I was able to start this assignment without any issue which helped me get in a data science mindset so I could wrangle and present data well.</p>
-<div id="da9ed627" class="cell" data-execution_count="3">
+<div id="25c75b76" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.unpivot(</span>
@@ -2314,7 +2315,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>adf <span class="op">=</span> (</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  df.group_by(<span class="st">&quot;delay_type&quot;</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  .agg((pl.col(<span class="st">&quot;number_of_delays&quot;</span>).cast(pl.Int32).<span class="bu">sum</span>()).alias(<span class="st">&quot;total_delays&quot;</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  .agg((pl.col(<span class="st">&quot;number_of_delays&quot;</span>).<span class="bu">sum</span>().cast(pl.Int32)).alias(<span class="st">&quot;total_delays&quot;</span>))</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  .with_columns((<span class="dv">100</span> <span class="op">*</span> pl.col(<span class="st">&quot;total_delays&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;total_delays&quot;</span>).<span class="bu">sum</span>()).<span class="bu">round</span>(<span class="dv">2</span>).alias(<span class="st">&quot;percentage&quot;</span>))</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>aplot <span class="op">=</span> (</span>
@@ -2336,7 +2337,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="kKgcyM"></div>
+          <div id="9zNx9k"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2361,15 +2362,15 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("kKgcyM");
+   const containerDiv = document.getElementById("9zNx9k");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"delay_type":["num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft"],
-"total_delays":[5006.0,697792.0,1024808.0]
+"delay_type":["num_of_delays_security","num_of_delays_late_aircraft","num_of_delays_carrier"],
+"total_delays":[5006.0,1024812.0,638756.0]
 },
 "mapping":{
 "y":"total_delays",
@@ -2482,17 +2483,17 @@ white-space: pre-wrap;
 <tr class="odd">
 <td>&quot;num_of_delays_security&quot;</td>
 <td>5006</td>
-<td>0.29</td>
+<td>0.3</td>
 </tr>
 <tr class="even">
-<td>&quot;num_of_delays_carrier&quot;</td>
-<td>697792</td>
-<td>40.39</td>
+<td>&quot;num_of_delays_late_aircraft&quot;</td>
+<td>1024812</td>
+<td>61.42</td>
 </tr>
 <tr class="odd">
-<td>&quot;num_of_delays_late_aircraft&quot;</td>
-<td>1024808</td>
-<td>59.32</td>
+<td>&quot;num_of_delays_carrier&quot;</td>
+<td>638756</td>
+<td>38.28</td>
 </tr>
 </tbody>
 </table>
@@ -2505,22 +2506,22 @@ white-space: pre-wrap;
 <ol start="2" type="1">
 <li>Create another chart that shows the proportion of delays for each reason (Carrier, Security, and Late Aircraft) across all 7 airports. Describe your results.</li>
 </ol>
-<p><em>The chart below shows a similar trend also shown by the pie chart, that being the percentage of each delay type. Delays by aircraft and delays by carrier are both shown, and delays by security are near invisible, only seen on a good computer. However, when hovering over each bar, the values can be seen for each airport. Looking at the airports individually, it can be noted that there are three airports with significantly higher delays than the others. Those three are the Atlanta, Ohare, and Denver airports. These could be the highest simply due to their popularity as layover airports, thus increasing the traffic there.</em></p>
-<div id="fb5df5d6" class="cell" data-execution_count="4">
+<p><em>The chart below shows a similar trend also shown by the pie chart, that being the percentage of each delay type. Delays by aircraft and delays by carrier are both shown, and delays by security are near invisible, only seen on a good computer. However, when hovering over each bar, the values can be seen for each airport. Comparing relative rates across airports reveals clear operational differences: airports such as IAD, DEN, and ORD exhibit a higher share of late-aircraft delays relative to carrier delays, whereas airports like ATL and SLC show a comparatively larger proportion of carrier-driven delays.</em></p>
+<div id="902947a8" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bdf <span class="op">=</span> (</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  df.group_by([<span class="st">&quot;airport_code&quot;</span>,<span class="st">&quot;delay_type&quot;</span>])</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  .agg((pl.col(<span class="st">&quot;number_of_delays&quot;</span>).cast(pl.Int32).<span class="bu">sum</span>()).alias(<span class="st">&quot;total_delays&quot;</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  .agg((pl.col(<span class="st">&quot;number_of_delays&quot;</span>).<span class="bu">sum</span>().cast(pl.Int32)).alias(<span class="st">&quot;total_delays&quot;</span>))</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  .with_columns((<span class="dv">100</span> <span class="op">*</span> pl.col(<span class="st">&quot;total_delays&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;total_delays&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;airport_code&quot;</span>)).<span class="bu">round</span>(<span class="dv">2</span>).alias(<span class="st">&quot;percentage&quot;</span>))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  .sort(by<span class="op">=</span>[<span class="st">&quot;total_delays&quot;</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  .sort(by<span class="op">=</span>[<span class="st">&quot;airport_code&quot;</span>,<span class="st">&quot;delay_type&quot;</span>])</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>bplot <span class="op">=</span> (</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ggplot(bdf,aes(x<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>,y<span class="op">=</span><span class="st">&quot;total_delays&quot;</span>,fill<span class="op">=</span><span class="st">&quot;delay_type&quot;</span>))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ggplot(bdf,aes(x<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>,y<span class="op">=</span><span class="st">&quot;percentage&quot;</span>,fill<span class="op">=</span><span class="st">&quot;delay_type&quot;</span>))</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">+</span>geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>)</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">+</span>labs(</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">&quot;Airports (by code)&quot;</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">&quot;Delays&quot;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">&quot;Percentage of Selected Delays (%)&quot;</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>bplot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2535,7 +2536,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="3ECuOz"></div>
+          <div id="AKxICU"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2560,20 +2561,20 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("3ECuOz");
+   const containerDiv = document.getElementById("AKxICU");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"airport_code":["IAD","SAN","SFO","ATL","ORD","SLC","DEN","IAD","SAN","IAD","SLC","SAN","SLC","SFO","DEN","SFO","ORD","ATL","DEN","ATL","ORD"],
-"delay_type":["num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft"],
-"total_delays":[272.0,490.0,697.0,833.0,862.0,867.0,985.0,47761.0,57130.0,64837.0,65033.0,70601.0,79451.0,86417.0,121885.0,124170.0,146491.0,173075.0,180001.0,235598.0,270150.0]
+"airport_code":["ATL","ATL","ATL","DEN","DEN","DEN","IAD","IAD","IAD","ORD","ORD","ORD","SAN","SAN","SAN","SFO","SFO","SFO","SLC","SLC","SLC"],
+"delay_type":["num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_security"],
+"percentage":[35.8,63.98,0.23,39.27,60.4,0.33,42.32,57.44,0.24,33.14,66.64,0.21,44.56,55.06,0.38,40.9,58.77,0.33,44.43,54.97,0.6]
 },
 "mapping":{
 "x":"airport_code",
-"y":"total_delays",
+"y":"percentage",
 "fill":"delay_type"
 },
 "data_meta":{
@@ -2596,7 +2597,7 @@ white-space: pre-wrap;
 "title":"Airports (by code)"
 },
 "y":{
-"title":"Delays"
+"title":"Percentage of Selected Delays (%)"
 }
 },
 "kind":"plot",

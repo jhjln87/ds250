@@ -2253,7 +2253,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 
 
 
-<div id="b90e8d25" class="cell" data-execution_count="1">
+<div id="2ceb260a" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2271,20 +2271,20 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol type="1">
 <li><strong>Join the dwellings_neighborhoods_ml.csv data to the dwelling_ml.csv on the parcel column to create a new dataset. Duplicate the code for the model you recommended in the previous taskn above and update it to use this data. Explain the differences and if this changes the model you recomend to the Client.</strong></li>
 </ol>
-<p><em>In efforts to keep the model as similar as the original model, the only changes made to this new model was the data, and later the features. When performing the exact same machine learning model (Random Forest) the accuracy actually fell by 0.8%. However, after including all the features from dwellings_neighborhoods the accuracy rose by 1.1%. The charts below show a plethora of metrics but the most important may be the accuracy, precision, and recall. Notice how when we join the dataframes the metrics drop by a tiny amount, but after adding all of the features from dwellings_neighborhoods it jumps a bit higher than the original.</em> <em>It would not be recommended to change models, as the metrics have not fallen very far, but in fact improved a bit. Recall Unit 4’s task 3. It was found that Random Forest was the most effective model for the original data set. Seeing the improvements new features add, Random Forest is likely still the best model for this addition.</em></p>
-<div id="e90918f5" class="cell" data-execution_count="2">
+<p><em>In efforts to keep the model as similar as the original model, the only changes made to this new model was the data, and later the features. After including all the features from dwellings_neighborhoods the accuracy rose by 1%. The charts below show a plethora of metrics but the most important may be the accuracy, precision, and recall. Notice how when we join the dataframes the metrics drop by a tiny amount, but after adding all of the features from dwellings_neighborhoods it jumps a bit higher than the original.</em> <em>It would not be recommended to change models, as the metrics have not fallen very far, but in fact improved a bit. Recall Unit 4’s task 3. It was found that Random Forest was the most effective model for the original data set. Seeing the improvements new features add, Random Forest is likely still the best model for this addition.</em></p>
+<div id="4b3faeec" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#this code is so bad i am sorry</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> classification_report</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.inspection <span class="im">import</span> permutation_importance</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">&#39;ignore&#39;</span>, category<span class="op">=</span><span class="pp">UserWarning</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> classification_report</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.inspection <span class="im">import</span> permutation_importance</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">&#39;ignore&#39;</span>, category<span class="op">=</span><span class="pp">UserWarning</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> accuracy_score</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prenteval(y_true, y_pred, label<span class="op">=</span><span class="st">&quot;&quot;</span>):</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> </span><span class="ch">\n</span><span class="sc">{</span>classification_report(y_true, y_pred)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> runmymodelbleareghdfa(data, featuress, label<span class="op">=</span><span class="st">&quot;&quot;</span>):</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_rf_model(data, featuress, label<span class="op">=</span><span class="st">&quot;&quot;</span>):</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      data.select(featuress),</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      data[<span class="st">&quot;before1980&quot;</span>],</span>
@@ -2297,15 +2297,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    prenteval(y_test, y_hat, label)</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [<span class="st">&quot;arcstyle_ONE-STORY&quot;</span>,<span class="st">&quot;gartype_Att&quot;</span>,<span class="st">&quot;quality_C&quot;</span>,<span class="st">&quot;livearea&quot;</span>,<span class="st">&quot;finbsmnt&quot;</span>,<span class="st">&quot;numbaths&quot;</span>]</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>bdf <span class="op">=</span> df.join(</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    adf,</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">&quot;parcel&quot;</span>,</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    how<span class="op">=</span><span class="st">&quot;inner&quot;</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>runmymodelbleareghdfa(df,features,<span class="st">&quot;1. Original df (6 features):&quot;</span>)</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>runmymodelbleareghdfa(bdf,features,<span class="st">&quot;2. Joined df (6 features):&quot;</span>)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>features <span class="op">+=</span> [col <span class="cf">for</span> col <span class="kw">in</span> adf.columns <span class="cf">if</span> col <span class="op">!=</span> <span class="st">&quot;parcel&quot;</span>]</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>runmymodelbleareghdfa(bdf,features,<span class="st">&quot;3. Joined df (+ neighborhoods):&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>adf <span class="op">=</span> adf.unique(subset<span class="op">=</span>[<span class="st">&quot;parcel&quot;</span>], keep<span class="op">=</span><span class="st">&quot;first&quot;</span>, maintain_order<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>bdf <span class="op">=</span> df.join(</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    adf,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">&quot;parcel&quot;</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    how<span class="op">=</span><span class="st">&quot;inner&quot;</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>run_rf_model(df,features,<span class="st">&quot;1. Original df (6 features):&quot;</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>run_rf_model(bdf,features,<span class="st">&quot;2. Joined df (6 features, de-duplicated):&quot;</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>features <span class="op">+=</span> [col <span class="cf">for</span> col <span class="kw">in</span> adf.columns <span class="cf">if</span> col <span class="op">!=</span> <span class="st">&quot;parcel&quot;</span>]</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>run_rf_model(bdf,features,<span class="st">&quot;3. Joined df (+ neighborhoods, de-duplicated):&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>1. Original df (6 features): 
@@ -2318,33 +2319,33 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
    macro avg       0.90      0.91      0.91      2063
 weighted avg       0.91      0.91      0.91      2063
 
-2. Joined df (6 features): 
+2. Joined df (6 features, de-duplicated): 
               precision    recall  f1-score   support
 
-           0       0.87      0.88      0.88       955
-           1       0.93      0.92      0.92      1562
+           0       0.87      0.89      0.88       738
+           1       0.94      0.93      0.93      1325
 
-    accuracy                           0.91      2517
-   macro avg       0.90      0.90      0.90      2517
-weighted avg       0.91      0.91      0.91      2517
+    accuracy                           0.91      2063
+   macro avg       0.90      0.91      0.91      2063
+weighted avg       0.91      0.91      0.91      2063
 
-3. Joined df (+ neighborhoods): 
+3. Joined df (+ neighborhoods, de-duplicated): 
               precision    recall  f1-score   support
 
-           0       0.91      0.87      0.89       955
-           1       0.92      0.94      0.93      1562
+           0       0.89      0.88      0.89       738
+           1       0.94      0.94      0.94      1325
 
-    accuracy                           0.92      2517
-   macro avg       0.91      0.91      0.91      2517
-weighted avg       0.92      0.92      0.92      2517
+    accuracy                           0.92      2063
+   macro avg       0.91      0.91      0.91      2063
+weighted avg       0.92      0.92      0.92      2063
 </code></pre>
 </div>
 </div>
 <ol type="1">
 <li><strong>Can you build a model that predicts the year a house was built? Note this is a regression ML model, not a classifier. Report appropriate evaluation metrics for the model. Explain the model and the evaluation metrics you used to determine if the model is good.</strong></li>
 </ol>
-<p><em>The model chosen was the regression version of the XGBoost model from unit 4 task 3. Time was taken to optimize the model for best performance through passing many features into the model, and much tweaking of model parameters. Below may be seen the metrics for the model, including the average error, meaning the model was typically off by a little under 7.5 years. This is quite a good error margin as the database includes homes over nearly a 200 year period. Below is also seen the R2 score, a score of 1 means the model guessed each year perfectly and a score of 0 means the model guessed every year incorrectly. However, a score of perfect 1 also may be a sign of overfitting, tailoring the model for this dataset but possibly failing at any additional data points. The score of 0.86 indicates the features given are a strong fit for the model.</em> <em>Also below is a chart, for visualization purpose. The chart selected 25 data points at random and compared the predicted year vs. the actual year built. As seen, a majority of the predictions are within less than 5 years, further indicating model accuracy. However, there may be a few outliers of up to 100 years. This could indicate either model inaccuracy and further tweaking needed, or that the data base did not have sufficient information to handle outliers.</em></p>
-<div id="a359eed1" class="cell" data-execution_count="3">
+<p><em>The model chosen was the regression version of the XGBoost model from unit 4 task 3. Time was taken to optimize the model for best performance through passing many features into the model, and much tweaking of model parameters. Below may be seen the metrics for the model, including the average error, meaning the model was typically off by a little under 7.5 years. This is quite a good error margin as the database includes homes over nearly a 200 year period. Below is also seen the R2 score, a R² value of 1 indicates perfect predictions, whereas a R² of 0 means the model performs no better than a baseline that predicts the average year for every home. However, a score of perfect 1 also may be a sign of overfitting, tailoring the model for this dataset but possibly failing at any additional data points. The score of 0.86 indicates the features given are a strong fit for the model.</em> <em>Also below is a chart, for visualization purpose. The chart selected 25 data points at random and compared the predicted year vs. the actual year built. As seen, a majority of the predictions are within less than 5 years, further indicating model accuracy. However, there may be a few outliers of up to 100 years. This could indicate either model inaccuracy and further tweaking needed, or that the data base did not have sufficient information to handle outliers.</em></p>
+<div id="853cfd12" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> xgboost <span class="im">import</span> XGBRegressor</span>
@@ -2406,8 +2407,8 @@ weighted avg       0.92      0.92      0.92      2517
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>).show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mean absolute error: 7.41 years
-R2 score: 0.8645</code></pre>
+<pre><code>Mean absolute error: 8.21 years
+R2 score: 0.8531</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 
@@ -2419,7 +2420,7 @@ R2 score: 0.8645</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="jP0YRX"></div>
+          <div id="trJTE1"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2444,7 +2445,7 @@ R2 score: 0.8645</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("jP0YRX");
+   const containerDiv = document.getElementById("trJTE1");
    let fig = null;
    
    function renderPlot() {
@@ -2476,8 +2477,8 @@ R2 score: 0.8645</code></pre>
 "geom":"segment",
 "data":{
 "Home":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0],
-"Actual":[1968.0,2001.0,1978.0,1925.0,2003.0,1952.0,2011.0,1980.0,1952.0,1978.0,1978.0,1952.0,1947.0,2011.0,1897.0,1901.0,1982.0,2009.0,1949.0,2005.0,1905.0,1891.0,1912.0,1921.0,2012.0],
-"Predicted":[1969.800048828125,2003.4000244140625,1979.0,1932.300048828125,2006.0999755859375,1963.800048828125,2011.300048828125,1976.5,1939.0,1973.0999755859375,1975.9000244140625,1950.300048828125,1937.699951171875,2010.4000244140625,1902.300048828125,1898.699951171875,1979.0999755859375,2007.300048828125,1950.0999755859375,1981.0,1908.0,1914.9000244140625,1912.199951171875,1943.5,2010.0]
+"Actual":[1962.0,1938.0,1961.0,1916.0,1956.0,2006.0,2000.0,1952.0,1972.0,1910.0,1906.0,1925.0,1957.0,1953.0,1891.0,1980.0,1967.0,2008.0,2012.0,1889.0,1941.0,1952.0,2011.0,1938.0,2010.0],
+"Predicted":[1966.0,1939.5999755859375,1900.4000244140625,1909.300048828125,1965.0,2003.800048828125,1996.199951171875,1939.199951171875,1973.5,1911.0,1899.0999755859375,1942.0,1964.0,1957.5999755859375,1912.5999755859375,1989.0999755859375,1969.0,2002.199951171875,2011.5999755859375,1902.199951171875,1949.0,1955.300048828125,1989.0,1939.0999755859375,2009.800048828125]
 },
 "mapping":{
 "x":"Home",
@@ -2504,7 +2505,7 @@ R2 score: 0.8645</code></pre>
 "data":{
 "Home":[1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0],
 "Type":["Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Actual","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted","Predicted"],
-"Year":[1968.0,2001.0,1978.0,1925.0,2003.0,1952.0,2011.0,1980.0,1952.0,1978.0,1978.0,1952.0,1947.0,2011.0,1897.0,1901.0,1982.0,2009.0,1949.0,2005.0,1905.0,1891.0,1912.0,1921.0,2012.0,1969.800048828125,2003.4000244140625,1979.0,1932.300048828125,2006.0999755859375,1963.800048828125,2011.300048828125,1976.5,1939.0,1973.0999755859375,1975.9000244140625,1950.300048828125,1937.699951171875,2010.4000244140625,1902.300048828125,1898.699951171875,1979.0999755859375,2007.300048828125,1950.0999755859375,1981.0,1908.0,1914.9000244140625,1912.199951171875,1943.5,2010.0]
+"Year":[1962.0,1938.0,1961.0,1916.0,1956.0,2006.0,2000.0,1952.0,1972.0,1910.0,1906.0,1925.0,1957.0,1953.0,1891.0,1980.0,1967.0,2008.0,2012.0,1889.0,1941.0,1952.0,2011.0,1938.0,2010.0,1966.0,1939.5999755859375,1900.4000244140625,1909.300048828125,1965.0,2003.800048828125,1996.199951171875,1939.199951171875,1973.5,1911.0,1899.0999755859375,1942.0,1964.0,1957.5999755859375,1912.5999755859375,1989.0999755859375,1969.0,2002.199951171875,2011.5999755859375,1902.199951171875,1949.0,1955.300048828125,1989.0,1939.0999755859375,2009.800048828125]
 },
 "mapping":{
 "x":"Home",

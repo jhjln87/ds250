@@ -2260,7 +2260,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#best-paying-baseball-positions" id="toc-best-paying-baseball-positions">Best Paying Baseball Positions</a></li>
   </ul>
 </nav>
-<div id="c120d933" class="cell" data-execution_count="1">
+<div id="b762ec82" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2271,7 +2271,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e133bd59" class="cell" data-execution_count="2">
+<div id="0f7eefce" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2286,7 +2286,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="top-ten-longest-baseball-careers">Top Ten Longest Baseball Careers</h2>
 <p><strong>Write an SQL query that pulls the tables you need into a polars dataframe using nothing more than SELECT and FROM statements. Then, use python polars to identify the top 10 players with the longest Major League Baseball careers.</strong></p>
 <p><em>The table below contains Information on the ten players who played baseball the longest. After research, it was found that these players could have played so long only because they started out young. The player who debuted the oldest out of these is Charley O’Leary at 28 years old, and the youngest being Nolan Ryan at only 19 years old. Hence, if you have a dream of being the longest playing MBA player but have reached your late thirties, you may want to rethink your goals and aspirations. On top of that, all of these ten players began in or before the 20th century, likely meaning that modern baseball players have a shorter (however higher paying, see Unit 3 Task 3 Question 2). The average career for these players was impressive, seeing that the average career length for most sports is no more than ten years. These impressive players seemed to have made their baseball careers look like a white collar career.</em></p>
-<div id="f6fde5b5" class="cell" data-execution_count="3">
+<div id="15d87169" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>query1 <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
@@ -2372,9 +2372,9 @@ white-space: pre-wrap;
 <td>29</td>
 </tr>
 <tr class="odd">
-<td>&quot;eversjo01&quot;</td>
-<td>&quot;Johnny&quot;</td>
-<td>&quot;Evers&quot;</td>
+<td>&quot;ryanno01&quot;</td>
+<td>&quot;Nolan&quot;</td>
+<td>&quot;Ryan&quot;</td>
 <td>28</td>
 </tr>
 <tr class="even">
@@ -2390,9 +2390,9 @@ white-space: pre-wrap;
 <td>28</td>
 </tr>
 <tr class="even">
-<td>&quot;ryanno01&quot;</td>
-<td>&quot;Nolan&quot;</td>
-<td>&quot;Ryan&quot;</td>
+<td>&quot;eversjo01&quot;</td>
+<td>&quot;Johnny&quot;</td>
+<td>&quot;Evers&quot;</td>
 <td>28</td>
 </tr>
 </tbody>
@@ -2404,16 +2404,16 @@ white-space: pre-wrap;
 <section id="best-paying-baseball-positions" class="level2">
 <h2 class="anchored" data-anchor-id="best-paying-baseball-positions">Best Paying Baseball Positions</h2>
 <p><strong>Write an SQL query that pulls the tables you need into a polars dataframe. Then, use python polars to create a summary table showing the average salary for each position (e.g., pitcher, catcher, outfielder). Position information can be found in the fielding table in the POS column.</strong></p>
-<p><em>Seen below is a table of most common baseball positions and their salary information. This information is gathered by finding each individual player’s most common position and aggregating that. The table is organized by the most common position, and information on highest and average salary can be seen alongside it. Most average salaries are in the lower millions range, however still quite a substantial salary. Most high salaries are in the twenty millions and some even in the thirties. Most high salaries are even numbers, however the highest salary of 27,328,046 belongs to Yoenis Cespedes, and after research it was found that the database lists him as paid that exact amount for the year 2016.</em></p>
-<div id="c3272a11" class="cell" data-execution_count="4">
+<p><em>Seen below is a summary table of baseball positions ranked from highest to lowest average salary. Because a player can appear at multiple positions within a single season (or across multiple stints in the fielding table), each player-year is assigned a single primary position based on their most common position. The table is sorted by average salary so positions with smaller sample sizes—such as Designated Hitter rank near the top of average pay despite having far fewer distinct players than Pitcher or Outfield. Most average salaries fall in the lower millions, while peak individual salaries reach into the tens of millions. Notably, the maximum salary of $27,328,046 in the Outfield category belongs to Yoenis Céspedes during the 2016 season, while positions with even higher ceilings (such as Pitcher or First Base) reach above $30 million.</em></p>
+<div id="fd8cdd4e" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>query1 <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT playerID, POS AS position</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT playerID, yearID, POS AS position, G</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">FROM fielding</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;&quot;&quot;</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>query2 <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT playerID, salary</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT playerID, yearID, salary</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="st">FROM salaries</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;&quot;&quot;</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>replacers <span class="op">=</span> {</span>
@@ -2429,37 +2429,36 @@ white-space: pre-wrap;
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_database(query1,con)</span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>adf <span class="op">=</span> pl.read_database(query2,con)</span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    df.group_by([<span class="st">&quot;playerID&quot;</span>,<span class="st">&quot;position&quot;</span>])</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">len</span>(name<span class="op">=</span><span class="st">&quot;count&quot;</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    .sort(by<span class="op">=</span>[<span class="st">&quot;playerID&quot;</span>,<span class="st">&quot;count&quot;</span>], descending<span class="op">=</span>[<span class="va">False</span>,<span class="va">True</span>])</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;playerID&quot;</span>)</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    .head(<span class="dv">1</span>)</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    .drop(<span class="st">&quot;count&quot;</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    df.join(</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        adf,</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        on<span class="op">=</span><span class="st">&quot;playerID&quot;</span>,</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        how<span class="op">=</span><span class="st">&quot;inner&quot;</span></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    .with_columns(pl.col(<span class="st">&quot;position&quot;</span>).replace(replacers))</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;position&quot;</span>)</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;salary&quot;</span>).n_unique().cast(pl.Int16)).alias(<span class="st">&quot;total_players&quot;</span>),</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;salary&quot;</span>).<span class="bu">max</span>().cast(pl.Int32)).alias(<span class="st">&quot;highest_salary&quot;</span>),</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;salary&quot;</span>).mean().cast(pl.Int32)).alias(<span class="st">&quot;average_salary&quot;</span>)</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;average_salary&quot;</span>) <span class="op">&gt;</span> <span class="dv">3_000_000</span>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;High Salary&quot;</span>))</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;average_salary&quot;</span>) <span class="op">&gt;</span> <span class="dv">2_000_000</span>)</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Medium Salary&quot;</span>))</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;Low Salary&quot;</span>))</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;average_salary_ranked&quot;</span>)</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    .sort(by<span class="op">=</span>[<span class="st">&quot;total_players&quot;</span>],descending<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    df.group_by([<span class="st">&quot;playerID&quot;</span>,<span class="st">&quot;yearID&quot;</span>,<span class="st">&quot;position&quot;</span>])</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    .agg(pl.col(<span class="st">&quot;G&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;games_played&quot;</span>)).sort(by<span class="op">=</span>[<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;yearID&quot;</span>, <span class="st">&quot;games_played&quot;</span>, <span class="st">&quot;position&quot;</span>], descending<span class="op">=</span>[<span class="va">False</span>, <span class="va">False</span>, <span class="va">True</span>, <span class="va">False</span>])</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;playerID&quot;</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    .head(<span class="dv">1</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    .drop(<span class="st">&quot;games_played&quot;</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    df.join(</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        adf,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        on<span class="op">=</span>[<span class="st">&quot;playerID&quot;</span>,<span class="st">&quot;yearID&quot;</span>],</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        how<span class="op">=</span><span class="st">&quot;inner&quot;</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    .with_columns(pl.col(<span class="st">&quot;position&quot;</span>).replace(replacers))</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">&quot;position&quot;</span>)</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;playerID&quot;</span>).n_unique().cast(pl.Int32)).alias(<span class="st">&quot;total_players&quot;</span>),</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;salary&quot;</span>).<span class="bu">max</span>().cast(pl.Int32)).alias(<span class="st">&quot;highest_salary&quot;</span>),</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">&quot;salary&quot;</span>).mean().cast(pl.Int32)).alias(<span class="st">&quot;average_salary&quot;</span>)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    .with_columns(</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>        pl.when(pl.col(<span class="st">&quot;average_salary&quot;</span>) <span class="op">&gt;</span> <span class="dv">3_000_000</span>)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;High Salary&quot;</span>))</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>        .when(pl.col(<span class="st">&quot;average_salary&quot;</span>) <span class="op">&gt;</span> <span class="dv">2_000_000</span>)</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>        .then(pl.lit(<span class="st">&quot;Medium Salary&quot;</span>))</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>        .otherwise(pl.lit(<span class="st">&quot;Low Salary&quot;</span>))</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>        .alias(<span class="st">&quot;average_salary_ranked&quot;</span>)</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    .sort(by<span class="op">=</span>[<span class="st">&quot;average_salary&quot;</span>],descending<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div><style>
@@ -2481,7 +2480,7 @@ white-space: pre-wrap;
 </tr>
 <tr class="even">
 <td>str</td>
-<td>i16</td>
+<td>i32</td>
 <td>i32</td>
 <td>i32</td>
 <td>str</td>
@@ -2490,52 +2489,52 @@ white-space: pre-wrap;
 <tbody>
 <tr class="odd">
 <td>&quot;Pitcher&quot;</td>
-<td>2151</td>
-<td>33000000</td>
-<td>1915446</td>
+<td>757</td>
+<td>22000000</td>
+<td>346123</td>
 <td>&quot;Low Salary&quot;</td>
 </tr>
 <tr class="even">
 <td>&quot;Outfield&quot;</td>
-<td>1343</td>
-<td>27328046</td>
-<td>2394734</td>
-<td>&quot;Medium Salary&quot;</td>
-</tr>
-<tr class="odd">
-<td>&quot;Catcher&quot;</td>
-<td>695</td>
-<td>23000000</td>
-<td>1505753</td>
+<td>244</td>
+<td>9000000</td>
+<td>345803</td>
 <td>&quot;Low Salary&quot;</td>
 </tr>
-<tr class="even">
-<td>&quot;First Base&quot;</td>
-<td>685</td>
-<td>28000000</td>
-<td>3118174</td>
-<td>&quot;High Salary&quot;</td>
-</tr>
 <tr class="odd">
-<td>&quot;Second Base&quot;</td>
-<td>617</td>
-<td>24000000</td>
-<td>1782888</td>
+<td>&quot;First Base&quot;</td>
+<td>53</td>
+<td>7000000</td>
+<td>338971</td>
 <td>&quot;Low Salary&quot;</td>
 </tr>
 <tr class="even">
 <td>&quot;Shortstop&quot;</td>
-<td>611</td>
-<td>33000000</td>
-<td>2281388</td>
-<td>&quot;Medium Salary&quot;</td>
+<td>88</td>
+<td>5033333</td>
+<td>295484</td>
+<td>&quot;Low Salary&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;Catcher&quot;</td>
+<td>88</td>
+<td>5433333</td>
+<td>230520</td>
+<td>&quot;Low Salary&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;Second Base&quot;</td>
+<td>68</td>
+<td>2300000</td>
+<td>228340</td>
+<td>&quot;Low Salary&quot;</td>
 </tr>
 <tr class="odd">
 <td>&quot;Third Base&quot;</td>
-<td>581</td>
-<td>20000000</td>
-<td>2168965</td>
-<td>&quot;Medium Salary&quot;</td>
+<td>76</td>
+<td>2500000</td>
+<td>220184</td>
+<td>&quot;Low Salary&quot;</td>
 </tr>
 </tbody>
 </table>

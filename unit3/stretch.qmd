@@ -76,14 +76,14 @@ df.head(10)
 
 __Write an SQL query that pulls the tables you need into a polars dataframe. Then, use python polars to create a summary table showing the average salary for each position (e.g., pitcher, catcher, outfielder). Position information can be found in the fielding table in the POS column.__
 
-_Seen below is a table of most common baseball positions and their salary information. This information is gathered by finding each individual player's most common position and aggregating that. The table is organized by the most common position, and information on highest and average salary can be seen alongside it. Most average salaries are in the lower millions range, however still quite a substantial salary. Most high salaries are in the twenty millions and some even in the thirties. Most high salaries are even numbers, however the highest salary of 27,328,046 belongs to Yoenis Cespedes, and after research it was found that the database lists him as paid that exact amount for the year 2016._
+_Seen below is a summary table of baseball positions ranked from highest to lowest average salary. Because a player can appear at multiple positions within a single season (or across multiple stints in the fielding table), each player-year is assigned a single primary position based on their most common position. The table is sorted by average salary so positions with smaller sample sizes—such as Designated Hitter rank near the top of average pay despite having far fewer distinct players than Pitcher or Outfield. Most average salaries fall in the lower millions, while peak individual salaries reach into the tens of millions. Notably, the maximum salary of $27,328,046 in the Outfield category belongs to Yoenis Céspedes during the 2016 season, while positions with even higher ceilings (such as Pitcher or First Base) reach above $30 million._
 ```{python}
 query1 = """
-SELECT playerID, POS AS position
+SELECT playerID, yearID, POS AS position, G
 FROM fielding
 """
 query2 = """
-SELECT playerID, salary
+SELECT playerID, yearID, salary
 FROM salaries
 """
 replacers = {
@@ -99,23 +99,22 @@ replacers = {
 df = pl.read_database(query1,con)
 adf = pl.read_database(query2,con)
 df = (
-    df.group_by(["playerID","position"])
-    .len(name="count")
-    .sort(by=["playerID","count"], descending=[False,True])
-    .group_by("playerID")
+    df.group_by(["playerID","yearID","position"])
+    .agg(pl.col("G").sum().alias("games_played")).sort(by=["playerID", "yearID", "games_played", "position"], descending=[False, False, True, False])
+    .group_by(["playerID","yearID"])
     .head(1)
-    .drop("count")
+    .drop("games_played")
 )
 df = (
     df.join(
         adf,
-        on="playerID",
+        on=["playerID","yearID"],
         how="inner"
     )
     .with_columns(pl.col("position").replace(replacers))
     .group_by("position")
     .agg(
-        (pl.col("salary").n_unique().cast(pl.Int16)).alias("total_players"),
+        (pl.col("playerID").n_unique().cast(pl.Int32)).alias("total_players"),
         (pl.col("salary").max().cast(pl.Int32)).alias("highest_salary"),
         (pl.col("salary").mean().cast(pl.Int32)).alias("average_salary")
     )
@@ -127,7 +126,7 @@ df = (
         .otherwise(pl.lit("Low Salary"))
         .alias("average_salary_ranked")
     )
-    .sort(by=["total_players"],descending=True)
+    .sort(by=["average_salary"],descending=True)
 )
 df
 ```

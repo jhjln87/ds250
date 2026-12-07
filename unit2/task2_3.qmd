@@ -86,7 +86,7 @@ ddf.head(1).write_json()
  
 3. __Display a histogram for num_of_delays_carrier and for minutes_delayed_nas (2 separate histograms in total). Comment on the shape of each one. Also report the mean of each of these columns now that missing values have been filled in.__
 
-_Both histograms generally follow a skewed left shape, aside from an outlier in the delays caused by carriers. This general shape indicates that a majority of the aggregations are generally smaller, further indicating that delays are more commonly less severe and/or common. Also seen is a vertical line indicating the mean (average) of these delays. As seen in these lines, the average delay caused by carriers is 691.3 and the average delay caused by NAS is 69,682.7_
+_Both histograms are strongly right-skewed (positively), with the majority of monthly airport observations near the lower end of the scale and a long tail stretching out toward higher values. This shape occurs because most airport months experience moderate delay volumes, while a smaller portion of observations; such as major airports, peak travel months, or periods affected by airspace congestion, and weather disruptions; aggregate large delay counts and minutes. This pulls the mean to the right of the median. The vertical red line on each plot marks the average after imputation. The average monthly number of carrier delays is 691.3 flights and the average monthly NAS delay duration is 69,682.7 minutes._
 
 ```{python}
 carrier_mean = cdf.select(pl.col("num_of_delays_carrier").mean()).item()
